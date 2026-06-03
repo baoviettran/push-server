@@ -13,7 +13,7 @@ Build a Rust-based SSE push notification server as a series of horizontal techni
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - Domain types, configuration, error types, Cargo.toml dependency skeleton
+- [x] **Phase 1: Foundation** - Domain types, configuration, error types, Cargo.toml dependency skeleton
 - [ ] **Phase 2: Redis Persistence** - Event persistence, offline queueing, Redis Streams and pub/sub helpers
 - [ ] **Phase 3: Connection Manager + SSE Delivery** - SSE connection lifecycle, keep-alive, reconnect replay, clean teardown
 - [ ] **Phase 4: Router + Delivery Tracking** - Target resolution (user/group/topic), fan-out, delivery status tracking
@@ -44,7 +44,7 @@ Plans:
 **Wave 2** *(blocked on Wave 1 completion)*
 
 - [x] 01-02-PLAN.md — Domain types (Notification, RoutingTarget, DeliveryStatus, SseEvent) with serde and unit tests
-- [ ] 01-03-PLAN.md — Config loading (TOML + env overrides via PUSH_SERVER__ convention), AppError type, main.rs entrypoint
+- [x] 01-03-PLAN.md — Config loading (TOML + env overrides via PUSH_SERVER__ convention), AppError type, main.rs entrypoint
 
 ### Phase 2: Redis Persistence
 
@@ -156,7 +156,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 2/3 | In Progress|  |
+| 1. Foundation | 3/3 | Complete | 2026-06-03 |
 | 2. Redis Persistence | 0/4 | Not started | - |
 | 3. Connection Manager + SSE Delivery | 0/4 | Not started | - |
 | 4. Router + Delivery Tracking | 0/4 | Not started | - |
