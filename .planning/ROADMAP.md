@@ -43,7 +43,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 01-02-PLAN.md — Domain types (Notification, RoutingTarget, DeliveryStatus, SseEvent) with serde and unit tests
+- [x] 01-02-PLAN.md — Domain types (Notification, RoutingTarget, DeliveryStatus, SseEvent) with serde and unit tests
 - [ ] 01-03-PLAN.md — Config loading (TOML + env overrides via PUSH_SERVER__ convention), AppError type, main.rs entrypoint
 
 ### Phase 2: Redis Persistence
@@ -156,7 +156,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 1/3 | In Progress|  |
+| 1. Foundation | 2/3 | In Progress|  |
 | 2. Redis Persistence | 0/4 | Not started | - |
 | 3. Connection Manager + SSE Delivery | 0/4 | Not started | - |
 | 4. Router + Delivery Tracking | 0/4 | Not started | - |
