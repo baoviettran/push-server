@@ -270,15 +270,19 @@ topic = "push-notifications"
     #[test]
     fn test_env_override() {
         // Clean up env vars in case of prior test failures
-        std::env::remove_var("PUSH_SERVER__REDIS__URL");
-        std::env::remove_var("PUSH_SERVER__KAFKA__BROKERS");
-        std::env::remove_var("PUSH_SERVER__KAFKA__TOPIC");
+        unsafe {
+            std::env::remove_var("PUSH_SERVER__REDIS__URL");
+            std::env::remove_var("PUSH_SERVER__KAFKA__BROKERS");
+            std::env::remove_var("PUSH_SERVER__KAFKA__TOPIC");
+        }
 
         // Set env vars that provide required fields
-        std::env::set_var("PUSH_SERVER__REDIS__URL", "redis://env:6379");
-        std::env::set_var("PUSH_SERVER__KAFKA__BROKERS", "env:9092");
-        std::env::set_var("PUSH_SERVER__KAFKA__TOPIC", "env-topic");
-        std::env::set_var("PUSH_SERVER__SERVER__PORT", "5000");
+        unsafe {
+            std::env::set_var("PUSH_SERVER__REDIS__URL", "redis://env:6379");
+            std::env::set_var("PUSH_SERVER__KAFKA__BROKERS", "env:9092");
+            std::env::set_var("PUSH_SERVER__KAFKA__TOPIC", "env-topic");
+            std::env::set_var("PUSH_SERVER__SERVER__PORT", "5000");
+        }
 
         // Load config without a file -- all required fields come from env
         let config = Config::load(None).expect("config should load from env vars");
@@ -288,10 +292,12 @@ topic = "push-notifications"
         assert_eq!(config.server.port, 5000);
 
         // Clean up
-        std::env::remove_var("PUSH_SERVER__REDIS__URL");
-        std::env::remove_var("PUSH_SERVER__KAFKA__BROKERS");
-        std::env::remove_var("PUSH_SERVER__KAFKA__TOPIC");
-        std::env::remove_var("PUSH_SERVER__SERVER__PORT");
+        unsafe {
+            std::env::remove_var("PUSH_SERVER__REDIS__URL");
+            std::env::remove_var("PUSH_SERVER__KAFKA__BROKERS");
+            std::env::remove_var("PUSH_SERVER__KAFKA__TOPIC");
+            std::env::remove_var("PUSH_SERVER__SERVER__PORT");
+        }
     }
 
     #[test]

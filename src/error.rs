@@ -63,10 +63,11 @@ mod tests {
     #[test]
     fn test_app_error_from_redis() {
         // Verify the From<redis::RedisError> impl compiles and the variant
-        // exists with correct Display message.
-        let err = AppError::Redis(redis::RedisError::from((
-            redis::ErrorKind::ResponseError,
-            "test error",
+        // exists with correct Display message. We construct a RedisError via
+        // a string conversion since ErrorKind variants differ across versions.
+        let err = AppError::Redis(redis::RedisError::from(std::io::Error::new(
+            std::io::ErrorKind::ConnectionRefused,
+            "connection refused",
         )));
         let msg = format!("{err}");
         assert!(msg.contains("Redis error"));
