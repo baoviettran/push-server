@@ -1,0 +1,20 @@
+syntax = "proto3";
+package push_server;
+
+// gRPC service definition (stubs generated, implementation in Phase 5)
+service NotifyService {
+  rpc Submit(SubmitRequest) returns (SubmitResponse);
+}
+
+// Protobuf wrapper for notification submission (API boundary only)
+// Internal Notification struct uses native Rust -- see D-03
+message SubmitRequest {
+  string target_type = 1;  // "user", "group", "topic"
+  string target_id = 2;
+  string payload = 3;
+  optional string title = 4;
+}
+
+message SubmitResponse {
+  string notification_id = 1;
+}
