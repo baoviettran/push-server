@@ -39,7 +39,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 Plans:
 **Wave 1**
 
-- [ ] 01-01-PLAN.md — Cargo.toml dependency skeleton, build.rs protobuf codegen, src/ module structure
+- [x] 01-01-PLAN.md — Cargo.toml dependency skeleton, build.rs protobuf codegen, src/ module structure
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
@@ -156,7 +156,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/3 | Planned | - |
+| 1. Foundation | 1/3 | In Progress|  |
 | 2. Redis Persistence | 0/4 | Not started | - |
 | 3. Connection Manager + SSE Delivery | 0/4 | Not started | - |
 | 4. Router + Delivery Tracking | 0/4 | Not started | - |
